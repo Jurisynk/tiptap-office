@@ -1,0 +1,171 @@
+/* ── Comment highlight marks ── */
+.comment-highlight {
+  border-radius: 2px;
+  transition: background-color 0.15s;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Severity: high — red */
+.comment-highlight.comment-severity-high {
+  background-color: rgba(239, 68, 68, 0.12);
+  border-bottom: 2px solid #ef4444;
+}
+.comment-highlight.comment-severity-high:hover {
+  background-color: rgba(239, 68, 68, 0.22);
+}
+
+/* Severity: moderate — amber (default) */
+.comment-highlight.comment-severity-moderate {
+  background-color: rgba(251, 191, 36, 0.15);
+  border-bottom: 2px solid #f59e0b;
+}
+.comment-highlight.comment-severity-moderate:hover {
+  background-color: rgba(251, 191, 36, 0.28);
+}
+
+/* Severity: low — blue */
+.comment-highlight.comment-severity-low {
+  background-color: rgba(59, 130, 246, 0.10);
+  border-bottom: 2px solid #3b82f6;
+}
+.comment-highlight.comment-severity-low:hover {
+  background-color: rgba(59, 130, 246, 0.20);
+}
+
+/* ── AI comment highlights — blue tones ── */
+.comment-highlight.comment-ai.comment-severity-high {
+  background-color: rgba(99, 102, 241, 0.12);
+  border-bottom: 2px solid #6366f1;
+}
+.comment-highlight.comment-ai.comment-severity-high:hover {
+  background-color: rgba(99, 102, 241, 0.22);
+}
+
+.comment-highlight.comment-ai.comment-severity-moderate {
+  background-color: rgba(99, 102, 241, 0.10);
+  border-bottom: 2px solid #818cf8;
+}
+.comment-highlight.comment-ai.comment-severity-moderate:hover {
+  background-color: rgba(99, 102, 241, 0.20);
+}
+
+.comment-highlight.comment-ai.comment-severity-low {
+  background-color: rgba(99, 102, 241, 0.08);
+  border-bottom: 2px solid #a5b4fc;
+}
+.comment-highlight.comment-ai.comment-severity-low:hover {
+  background-color: rgba(99, 102, 241, 0.18);
+}
+
+/* Resolved comment — hide highlight entirely */
+.comment-highlight.resolved {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+/* ── Comment dot widget ── */
+.comment-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-left: 1px;
+  vertical-align: super;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  top: -2px;
+}
+.comment-dot:hover {
+  transform: scale(1.5);
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+}
+
+.comment-dot-high {
+  background-color: #ef4444;
+}
+.comment-dot-moderate {
+  background-color: #f59e0b;
+}
+.comment-dot-low {
+  background-color: #3b82f6;
+}
+.comment-dot-resolved {
+  background-color: #a8a29e;
+}
+
+/* AI dots use indigo to match AI highlight color */
+.comment-dot-ai {
+  background-color: #6366f1;
+}
+
+/* ── Pending comment highlight (temporary, before comment is submitted) ── */
+.comment-pending-highlight {
+  background-color: rgba(251, 191, 36, 0.25);
+  border-radius: 2px;
+  transition: background-color 0.15s;
+}
+
+/* ── Dark mode ── */
+:is(.dark, .dark *) .comment-highlight.comment-severity-high {
+  background-color: rgba(239, 68, 68, 0.10);
+  border-bottom-color: #f87171;
+}
+:is(.dark, .dark *) .comment-highlight.comment-severity-high:hover {
+  background-color: rgba(239, 68, 68, 0.20);
+}
+
+:is(.dark, .dark *) .comment-highlight.comment-severity-moderate {
+  background-color: rgba(251, 191, 36, 0.10);
+  border-bottom-color: #fbbf24;
+}
+:is(.dark, .dark *) .comment-highlight.comment-severity-moderate:hover {
+  background-color: rgba(251, 191, 36, 0.22);
+}
+
+:is(.dark, .dark *) .comment-highlight.comment-severity-low {
+  background-color: rgba(59, 130, 246, 0.10);
+  border-bottom-color: #60a5fa;
+}
+:is(.dark, .dark *) .comment-highlight.comment-severity-low:hover {
+  background-color: rgba(59, 130, 246, 0.20);
+}
+
+:is(.dark, .dark *) .comment-highlight.resolved {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+:is(.dark, .dark *) .comment-pending-highlight {
+  background-color: rgba(251, 191, 36, 0.18);
+}
+
+/* AI comment highlights — dark mode */
+:is(.dark, .dark *) .comment-highlight.comment-ai.comment-severity-high {
+  background-color: rgba(99, 102, 241, 0.10);
+  border-bottom-color: #818cf8;
+}
+:is(.dark, .dark *) .comment-highlight.comment-ai.comment-severity-high:hover {
+  background-color: rgba(99, 102, 241, 0.20);
+}
+
+:is(.dark, .dark *) .comment-highlight.comment-ai.comment-severity-moderate {
+  background-color: rgba(99, 102, 241, 0.08);
+  border-bottom-color: #a5b4fc;
+}
+:is(.dark, .dark *) .comment-highlight.comment-ai.comment-severity-moderate:hover {
+  background-color: rgba(99, 102, 241, 0.18);
+}
+
+:is(.dark, .dark *) .comment-highlight.comment-ai.comment-severity-low {
+  background-color: rgba(99, 102, 241, 0.06);
+  border-bottom-color: #c7d2fe;
+}
+:is(.dark, .dark *) .comment-highlight.comment-ai.comment-severity-low:hover {
+  background-color: rgba(99, 102, 241, 0.15);
+}
+
+:is(.dark, .dark *) .comment-dot:hover {
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.1);
+}

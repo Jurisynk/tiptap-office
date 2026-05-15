@@ -1,0 +1,63 @@
+/* AI Drafting Panel Styles */
+
+/* Smooth panel slide-in animation */
+.ai-panel-enter {
+  animation: slideInRight 0.2s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Operation card transitions */
+.ai-op-card {
+  transition: all 0.15s ease-in-out;
+}
+
+.ai-op-card:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Diff highlighting */
+.ai-diff-remove {
+  background-color: rgba(239, 68, 68, 0.1);
+  text-decoration: line-through;
+  color: #dc2626;
+}
+
+.ai-diff-add {
+  background-color: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+}
+
+/* Dark mode diff highlighting */
+:is(.dark) .ai-diff-remove {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+:is(.dark) .ai-diff-add {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+}
+
+/* Pulse animation for processing state */
+.ai-processing-pulse {
+  animation: softPulse 2s ease-in-out infinite;
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
